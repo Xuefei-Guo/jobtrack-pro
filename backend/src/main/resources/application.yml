@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  error:
+    include-message: on_param # Development environment can display error messages
+    include-binding-errors: on_param
+    include-stacktrace: on_param
+    include-exception: false
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:jobtrack;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate.format_sql: true # Keep in development environment for debugging convenience
+      hibernate.jdbc.time_zone: UTC
+    show-sql: false # Can be set to true for debugging SQL
+  h2:
+    console:
+      enabled: true # Keep H2 console for local development
+      settings:
+        web-allow-others: false # Only allow local access
+        trace: false
+      path: /h2-console
+
+# Logging configuration
+logging:
+  level:
+    com.example.jobtrack: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
